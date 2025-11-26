@@ -1,0 +1,150 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block nav_button %}
+    <a href="{% url 'home' %}">Home</a>
+{% endblock %}
+
+{% block content %}
+<style>
+    .login-container {
+        margin-top: 150px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-box {
+        background: white;
+        padding: 30px 40px;  /* Increase horizontal padding */
+        width: 100%;
+        max-width: 500px;     /* Ensure max width */
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        box-sizing: border-box; /* Important so padding doesn’t make the box wider */
+    }
+
+    @media (max-width: 576px) {
+        .login-box {
+            padding: 30px 25px;  /* slightly reduced for small screens */
+        }
+        .login-box input {
+            width: 92%;
+        }
+    }
+
+
+    .login-box h2 {
+        margin-bottom: 20px;
+        text-align: center;
+        color: #1f2937;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .login-box input {
+        width: 94%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    .login-box button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(90deg, #1e3a8a, #2563eb, #3b82f6);
+        border: none;
+        color: white;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .login-box button:hover {
+        opacity: 0.9;
+    }
+
+    .login-box input,
+    .login-box button {
+        width: 100%;
+        box-sizing: border-box;  /* Prevent exceeding padding */
+    }
+
+    .btn-wrapper {
+        display: flex;
+        justify-content: center;
+        gap: 10px;              /* Adds spacing between buttons */
+        flex-wrap: wrap;        /* Allows wrapping on mobile */
+    }
+
+    .reg-btn {
+        display: inline-block;
+        padding: 12px 20px;
+        background: linear-gradient(90deg, #14b8a6, #0ea5e9);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    /* Mobile-specific styling */
+    @media (max-width: 600px) {
+        .btn-wrapper {
+            flex-direction: column;  /* Stack buttons vertically */
+            align-items: center;
+        }
+
+        .reg-btn {
+            width: 80%;              /* Make buttons wider on mobile */
+            margin-bottom: 10px;
+        }
+    }
+
+</style>
+
+<div class="login-container">
+    <div class="login-box">
+        <h2>Login</h2>
+
+        {% if messages %}
+            <div style="
+                background:#fee2e2; 
+                border:1px solid #fca5a5; 
+                padding:10px; 
+                color:#b91c1c; 
+                border-radius:6px;
+                margin-bottom:15px;
+                text-align:center;
+            ">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit">Login</button>
+        </form>
+
+        <!-- NEW SECTION BELOW LOGIN -->
+        <div class="register-section" style="text-align:center; margin-top:20px;">
+            <p style="margin-bottom: 10px; color:#4b5563; font-size:16px;">
+                Don't have an account?
+            </p>
+
+            <div class="btn-wrapper">
+                <a href="{% url 'business_register' %}" class="reg-btn">Business Register</a>
+                <a href="{% url 'employee_register' %}" class="reg-btn">Employee Register</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

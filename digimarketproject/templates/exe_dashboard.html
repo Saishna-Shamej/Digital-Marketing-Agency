@@ -1,0 +1,436 @@
+{% extends "home.html" %}
+{% load static %}
+{% block content %}
+
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pV6r+...== " crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<style>
+/* ----------------------------- */
+/* SIDEBAR */
+/* ----------------------------- */
+.sidebar {
+    width: 240px;
+    background: #141a25;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 80px;
+    border-right: 1px solid #2c3340;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px 25px;
+    color: #c7cdd9;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.sidebar a:hover {
+    background: #1f2633;
+}
+
+/* ----------------------------- */
+/* NAVBAR */
+/* ----------------------------- */
+/* NAVBAR */
+.top-navbar {
+    height: 70px;
+    background: #1f2430;
+    margin-left: 240px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-bottom: 1px solid #2c3340;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 240px;
+}
+
+/* Bell Icon */
+.nav-icon {
+    margin-right: 20px;
+    cursor: pointer;
+    font-size: 22px;
+    color: #cbd3e4;
+}
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #d5d8e4;
+    position: relative;
+    margin-left: 15px;
+}
+
+.user-box .profile-icon {
+    font-size: 18px;
+}
+
+.user-box .arrow {
+    font-size: 14px;
+    color: #9aa2b1;
+}
+
+/* DROPDOWN */
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    border: 1px solid #2d333f;
+    border-radius: 10px;
+    min-width: 170px;
+    padding: 8px 0;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 50;
+    background-color: white;
+    color: #0b0b0b;
+}
+
+/* Header */
+.user-dropdown .dropdown-header {
+    color: #0b0b0b;
+    font-size: 15px;
+    padding: 6px 15px;
+    padding-bottom: 10px;
+}
+
+/* Links */
+.user-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    color: #161616;
+    text-decoration: none;
+    font-size: 14px;
+    
+}
+
+.user-dropdown a:hover {
+    background: #e5e7e9;
+}
+
+/* Icons inside dropdown */
+.user-dropdown a i {
+    width: 18px;
+    font-size: 15px;
+}
+
+/* Notification Box */
+.notification-box {
+    width: 250px;
+    background-color: white;
+    position: absolute;
+    top: 60px;
+    right: 70px;
+    border-radius: 8px;
+    border: 1px solid #2e3645;
+    display: none;
+    padding: 15px;
+    color: #0b0b0b;
+}
+
+
+/* ----------------------------- */
+/* MAIN CONTENT */
+/* ----------------------------- */
+.main-content {
+    margin-left: 240px;
+    margin-top: 90px;
+    padding: 25px;
+    color: white;
+}
+
+@media (max-width: 992px) {
+
+    /* SIDEBAR COLLAPSE */
+    .sidebar {
+        width: 200px;
+    }
+
+    .top-navbar {
+        left: 200px;
+        margin-left: 0;
+    }
+
+    .main-content {
+        margin-left: 200px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    /* Sidebar goes off-screen */
+    .sidebar {
+        position: fixed;
+        left: -240px;
+        transition: left 0.3s ease;
+        z-index: 2000;
+    }
+
+    /* Show sidebar when active */
+    .sidebar.active {
+        left: 0;
+    }
+
+    /* Top navbar becomes full width */
+    .top-navbar {
+        left: 0 !important;
+        margin-left: 0;
+        justify-content: space-between;
+        padding: 0 15px;
+    }
+
+    /* Add menu icon to open sidebar */
+    .menu-icon {
+        display: block;
+        font-size: 22px;
+        cursor: pointer;
+        color: white;
+        margin-right: auto;
+        margin-left: 0;
+    }
+
+    /* Username smaller */
+    .user-box .user-name {
+        font-size: 14px;
+    }
+
+    .nav-icon {
+        font-size: 18px;
+        margin-right: 10px;
+    }
+
+    /* Notification box reposition */
+    .notification-box {
+        right: 10px !important;
+        top: 70px;
+    }
+
+    /* Main content full width */
+    .main-content {
+        margin-left: 0 !important;
+        margin-top: 85px;
+        padding: 15px;
+    }
+}
+/* Close icon inside sidebar */
+.close-sidebar {
+    font-size: 22px;
+    color: #c7cdd9;
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: none; /* hidden on desktop */
+}
+
+/* Mobile View */
+@media (max-width: 700px) {
+
+    /* Show the bars icon in navbar */
+    #menuToggle {
+        display: inline-block !important;
+        color: white;
+        font-size: 22px;
+    }
+
+    /* Sidebar hidden initially */
+    .sidebar {
+        left: -260px;
+        transition: left 0.3s ease;
+        z-index: 3000;
+    }
+
+    /* Show sidebar when active */
+    .sidebar.active {
+        left: 0;
+    }
+
+    /* Close icon visible inside sidebar */
+    .close-sidebar {
+        display: block;
+    }
+
+    /* Main content shift removed on mobile */
+    .main-content {
+        margin-left: 0;
+    }
+
+    .top-navbar {
+        margin-left: 0 !important;
+        left: 0 !important;
+    }
+}
+
+</style>
+
+
+<!-- SIDEBAR -->
+<div class="sidebar" style="background:#141a25; height:100vh; padding-top:80px; border-right:1px solid #2c3340; color:#c7cdd9;">
+    
+    <i class="fa fa-times close-sidebar" id="closeSidebar" style="position:absolute; top:20px; right:20px; cursor:pointer;"></i>
+
+    <!-- Profile + Company Name -->
+    <div style="display:flex; align-items:center; gap:12px; padding:0 15px; margin-bottom:10px;">
+        <img src="{% if employee and employee.emp_profile %}{{ employee.emp_profile.url }}{% else %}{% static 'images/defaultuser.jpg' %}{% endif %}" 
+            alt="Profile"
+            style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+        
+        <div>
+            <h3 style="margin:0; font-size:18px; color:#fff; text-align:left;">
+                {% if employee %}{{ employee.emp_name }}{% endif %}
+            </h3>
+            {% if position %}
+            <p style="margin:2px 0 0; font-size:14px; color:#9ca3af; text-align:left;">{{ position }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <hr style="border-color:#2c3340; margin:15px 0;">
+
+    <!-- Sidebar Links -->
+    <ul style="list-style:none; padding:0; margin:0;">
+
+        <!-- Dashboard -->
+        <li>
+            <a href="{% url 'exe_dashboard' %}" 
+                style="display:block; padding:12px 20px; color:#c7cdd9; text-decoration:none;">
+                <i class="fa fa-tachometer"></i> Dashboard
+            </a>
+        </li>
+
+    </ul>
+</div>
+
+
+<!-- TOP NAVBAR -->
+<div class="top-navbar" style="background: linear-gradient(90deg, #111827, #1e3a8a, #3b82f6); color:white; height:70px; display:flex; align-items:center; justify-content:flex-end; padding:0 20px; position:fixed; top:0; right:0; left:0; z-index:1000;">
+
+    <i class="fa fa-bars menu-icon" id="menuToggle" style="display:none;"></i>
+
+
+    <!-- Bell Icon -->
+    <div style="position: relative; display: inline-block;">
+        <i id="bellIcon" class="fa fa-bell" style="font-size:24px; cursor:pointer;"></i>
+        <span id="notifCount" 
+            style="position:absolute; top:-8px; right:-8px; background:red; border-radius:50%; padding:2px 6px; font-size:12px; display:none;">
+            0
+        </span>
+    </div>
+
+    <!-- Notification Box -->
+    <div id="notificationBox" class="notification-box" style="width:250px; position:absolute; top:70px; right:70px; border-radius:8px; border:1px solid #2e3645; display:none; padding:10px; background:#fff; z-index:999;">
+        <b>Notifications</b>
+        <hr style="border-color:#333;">
+        <div id="notificationList">
+            <p>No new notifications.</p>
+        </div>
+    </div>
+
+
+    {% if request.session.log_id %}
+    <div class="user-box" id="userBox">
+
+        <!-- Profile Icon -->
+        <i class="fa fa-user profile-icon"></i>
+
+        <!-- Username -->
+        <span class="user-name">{{ employee.emp_name }}</span>
+
+        <!-- Arrow -->
+        <i class="fa fa-caret-down arrow"></i>
+
+        <!-- Dropdown -->
+        <div id="userDropdown" class="user-dropdown">
+            <div class="dropdown-header">Profile</div>
+            <hr>
+            <a href="{% url 'employee_settings' %}">
+                <i class="fa fa-cog"></i>
+                Settings
+            </a>
+
+            <a href="{% url 'logout' %}">
+                <i class="fa fa-sign-out"></i>
+                Log out
+            </a>
+        </div>
+    </div>
+
+    {% else %}
+        <div class="user-box">
+            <a href="{% url 'login' %}" style="color:#d5d8e4; text-decoration:none;">Login</a>
+        </div>
+    {% endif %}
+
+</div>
+
+<!-- navbar toggles -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const bell = document.getElementById("bellIcon");
+        const box = document.getElementById("notificationBox");
+        const list = document.getElementById("notificationList");
+        const countBadge = document.getElementById("notifCount");
+
+        // Toggle notification box
+        bell.addEventListener("click", () => {
+            
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        });
+
+        // Close notification box when clicking outside
+        document.addEventListener("click", (event) => {
+            const isClickInsideNotification = box.contains(event.target);
+            const isBellClick = bell.contains(event.target);
+
+            if (!isClickInsideNotification && !isBellClick) {
+                box.style.display = "none";
+            }
+        });
+
+    });
+
+    const sidebar = document.querySelector(".sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+    const closeSidebar = document.getElementById("closeSidebar");
+
+    // Open sidebar
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.add("active");
+    });
+
+    // Close sidebar
+    closeSidebar.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+    });
+
+
+    // User dropdown toggle
+    const userBox = document.getElementById("userBox");
+    if (userBox) {
+        userBox.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const dropdown = document.getElementById("userDropdown");
+            dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", function () {
+            const dropdown = document.getElementById("userDropdown");
+            if(dropdown) dropdown.style.display = "none";
+        });
+    }
+</script>
+
+{% endblock %}

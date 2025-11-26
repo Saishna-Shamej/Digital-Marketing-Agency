@@ -1,0 +1,350 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Agency</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            background: linear-gradient(90deg, #111827, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .navbar .brand {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .navbar .right-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .navbar .right-links a:hover {
+            opacity: 0.8;
+        }
+
+
+        /* CAROUSEL */
+        .carousel {
+            padding-top: 120px;
+        }
+
+        .carousel img {
+            width: 100%;
+            height: auto;
+        }
+
+
+
+        /* HERO */
+        .hero {
+            padding: 40px 60px 80px;
+        }
+        h1 {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 20px;
+            color: #4b5563;
+            max-width: 700px;
+        }
+
+        /* SERVICES */
+        .services-section {
+            padding: 60px;
+            background: #f3f4f6;
+            text-align: center;
+        }
+
+        .services-section h2 {
+            font-size: 36px;
+            color: #1f2937;
+            margin-bottom: 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .service-card img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 16px;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+            
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(90deg, #111827, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+            font-size: 18px;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* MOBILE & TABLET RESPONSIVE FIXES */
+
+        /* Tablet */
+        @media (max-width: 992px) {
+
+            .navbar {
+                padding: 12px 20px;
+            }
+
+            .navbar .brand {
+                font-size: 22px;
+            }
+
+            .navbar .right-links a {
+                font-size: 16px;
+            }
+
+            .carousel img {
+                height: 350px;
+                width: 100%;
+            }
+
+            .hero {
+                padding: 30px 25px 50px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 10px 15px;
+            }
+
+            .navbar .brand {
+                font-size: 18px;
+            }
+
+            .navbar .right-links a {
+                font-size: 14px;
+            }
+
+            .carousel img {
+                height: 230px;
+            }
+
+            .hero {
+                padding: 20px 18px 40px;
+            }
+
+            h1 {
+                font-size: 28px;
+                line-height: 1.3;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            .services-section {
+                padding: 40px 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .service-card {
+                padding: 20px;
+            }
+
+            .services-section h2 {
+                font-size: 28px;
+            }
+
+            footer {
+                font-size: 14px;
+                padding: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="brand">Digital Agency</div>
+        <div class="right-links">
+            {% block nav_button %}
+                <a href="{% url 'login' %}">Login</a>
+            {% endblock %}
+        </div>
+    </div>
+
+    <main>
+        {% block content %}
+        <!-- CAROUSEL FIRST -->
+        <div class="carousel">
+            <img id="carouselImage" src="{% static 'images/img1.avif' %}">
+        </div>
+
+        <script>
+            const images = [
+                "{% static 'images/img1.avif' %}",
+                "{% static 'images/img2.png' %}",
+                "{% static 'images/img3.png' %}"
+            ];
+
+            let index = 0;
+
+            setInterval(() => {
+                index = (index + 1) % images.length;
+                document.getElementById("carouselImage").src = images[index];
+            }, 3000);
+        </script>
+
+        <!-- HERO SECTION -->
+        <div class="hero">
+            <h1>Grow Your Brand with Powerful Digital Strategies</h1>
+            <p>
+                At <strong>Digital Agency</strong>, we help businesses increase visibility, boost conversions,
+                and build a strong online presence through SEO, Social Media Marketing,
+                PPC Ads, Branding, and Content Strategy.
+            </p>
+        </div>
+
+        <!-- SERVICES SECTION -->
+        <div class="services-section">
+            <h2>Our Services</h2>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <img src="{% static 'images/seo.jpg' %}" alt="SEO Icon">
+                    <h3>Search Engine Optimization</h3>
+                    <p>Increase your Google ranking and attract high-quality traffic organically.</p>
+                </div>
+
+                <div class="service-card">
+                    <img src="{% static 'images/social.jpg' %}" alt="Social Media Icon">
+                    <h3>Social Media Marketing</h3>
+                    <p>Engage your audience with powerful content and targeted social media strategies.</p>
+                </div>
+
+                <div class="service-card">
+                    <img src="{% static 'images/ads.jpg' %}" alt="PPC Icon">
+                    <h3>PPC Advertising</h3>
+                    <p>Run high-performing ads to generate leads and increase conversions instantly.</p>
+                </div>
+
+                <div class="service-card">
+                    <img src="{% static 'images/content.jpg' %}" alt="Content Icon">
+                    <h3>Content Strategy</h3>
+                    <p>Create compelling content that builds trust and drives customer engagement.</p>
+                </div>
+
+            </div>
+        </div>
+
+        {% endblock %}
+    </main>
+    {% block footer %}
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 Digital Agency — All rights reserved.
+    </footer>
+    
+    {% endblock %}
+</body>
+</html>

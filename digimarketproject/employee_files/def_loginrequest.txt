@@ -1,0 +1,31 @@
+def login(request):
+    if request.method == "POST":
+        username = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "").strip()
+
+        if not username or not password:
+            messages.error(request, "Username and password are required")
+            return render(request, "login.html")
+
+        # Check if user exists & is active
+        user = LogRegister_Details.objects.filter(
+            log_username=username,
+            active_status=1
+        ).first()
+
+        if not user:
+            messages.error(request, "Invalid username or password")
+            return render(request, "login.html")
+
+        # Check password
+        if not check_password(password, user.log_password):
+            messages.error(request, "Invalid username or password")
+            return render(request, "login.html")
+
+        # SUCCESS → Session
+        request.session["log_id"] = user.id
+        request.session["username"] = user.log_username
+
+        return redirect("business_home")
+
+    return render(request, "login.html")

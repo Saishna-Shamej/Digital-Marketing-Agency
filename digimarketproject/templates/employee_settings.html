@@ -1,0 +1,867 @@
+{% extends "home.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pV6r+...== " crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+/* ----------------------------- */
+/* SIDEBAR */
+/* ----------------------------- */
+.sidebar {
+    width: 240px;
+    background: #141a25;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 80px;
+    border-right: 1px solid #2c3340;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px 25px;
+    color: #c7cdd9;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.sidebar a:hover {
+    background: #1f2633;
+}
+
+/* ----------------------------- */
+/* NAVBAR */
+/* ----------------------------- */
+/* NAVBAR */
+.top-navbar {
+    height: 70px;
+    background: #1f2430;
+    margin-left: 240px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-bottom: 1px solid #2c3340;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 240px;
+}
+
+/* Bell Icon */
+.nav-icon {
+    margin-right: 20px;
+    cursor: pointer;
+    font-size: 22px;
+    color: #cbd3e4;
+}
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #d5d8e4;
+    position: relative;
+    margin-left: 15px;
+}
+
+.user-box .profile-icon {
+    font-size: 18px;
+}
+
+.user-box .arrow {
+    font-size: 14px;
+    color: #9aa2b1;
+}
+
+/* DROPDOWN */
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    border: 1px solid #2d333f;
+    border-radius: 10px;
+    min-width: 170px;
+    padding: 8px 0;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 50;
+    background-color: white;
+    color: #0b0b0b;
+}
+
+/* Header */
+.user-dropdown .dropdown-header {
+    color: #0b0b0b;
+    font-size: 15px;
+    padding: 6px 15px;
+    padding-bottom: 10px;
+}
+
+/* Links */
+.user-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    color: #161616;
+    text-decoration: none;
+    font-size: 14px;
+    
+}
+
+.user-dropdown a:hover {
+    background: #e5e7e9;
+}
+
+/* Icons inside dropdown */
+.user-dropdown a i {
+    width: 18px;
+    font-size: 15px;
+}
+
+/* Notification Box */
+.notification-box {
+    width: 250px;
+    background-color: white;
+    position: absolute;
+    top: 60px;
+    right: 70px;
+    border-radius: 8px;
+    border: 1px solid #2e3645;
+    display: none;
+    padding: 15px;
+    color: #0b0b0b;
+}
+
+
+
+/* ----------------------------- */
+/* MAIN CONTENT */
+/* ----------------------------- */
+.main-content {
+    margin-left: 240px;
+    margin-top: 90px;
+    padding: 25px;
+    color: white;
+}
+
+
+.settings-container {
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* LEFT CARD */
+.profile-card {
+    width: 400px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    color: black;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+/* RIGHT CARD */
+.form-card {
+    flex-grow: 1;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    color: black;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* Form layout */
+.form-row {
+    display: flex;
+    gap: 30px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+/* ============================
+      MOBILE RESPONSIVE FIX
+============================ */
+@media (max-width: 768px) {
+
+    .settings-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .profile-card {
+        width: 100% !important;
+    }
+
+    .form-card {
+        width: 100% !important;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+.profile-card img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 15px;
+    border: 3px solid #1e3a8a;
+}
+
+.profile-info h3 {
+    margin-bottom: 8px;
+}
+
+.profile-info p {
+    margin: 3px 0;
+    font-size: 14px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+    margin-top: 5px;
+}
+
+.center-status {
+    justify-content: space-between;
+}
+
+.verified-text {
+    color: green;
+    font-weight: bold;
+}
+
+.verified-text i {
+    color: green;
+    margin-right: 5px;
+}
+
+
+
+
+.form-card input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    margin-top: 5px;
+}
+
+
+.form-group label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    margin-top: 5px;
+}
+
+
+
+#saveSuccess {
+    margin-top: 10px;
+    color: green;
+    display: none;
+}
+@media (max-width: 768px) {
+
+    /* ----- SIDEBAR COLLAPSE ----- */
+    .sidebar {
+        left: -260px;
+        transition: 0.3s;
+        width: 240px;
+        position: fixed;
+        z-index: 3000;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    /* Add a close button inside sidebar */
+    .sidebar::before {
+        content: "\f00d"; /* Font Awesome X icon */
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 22px;
+        color: #c7cdd9;
+        cursor: pointer;
+    }
+
+    /* ----- SHOW MENU ICON ON NAVBAR ----- */
+    #menuToggle {
+        display: inline-block !important;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+        margin-right: auto;     /* move to left */
+        margin-left: 15px;
+    }
+
+    /* Navbar becomes full width */
+    .top-navbar {
+        margin-left: 0 !important;
+        left: 0 !important;
+    }
+
+    /* ----- MAIN CONTENT FULL WIDTH ----- */
+    .main-content {
+        margin-left: 0;
+        margin-top: 90px;
+        padding: 15px;
+    }
+
+    /* ----- STACK THE 2 CARDS VERTICALLY ----- */
+    .settings-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .profile-card {
+        width: 100%;
+    }
+
+    .form-card {
+        width: 100%;
+    }
+
+    /* Form rows stack vertical */
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+.close-sidebar {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: #c7cdd9;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;   /* hidden on desktop */
+    z-index: 4000;
+}
+
+/* Show close button only in mobile */
+@media (max-width: 768px) {
+    .close-sidebar {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-wrapper, 
+    .content-wrapper, 
+    .page-content {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    .settings-container {
+        padding: 0 10px !important;
+    }
+
+    .profile-card,
+    .form-card {
+        padding: 15px !important; 
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    .form-card {
+        padding: 10px !important;
+    }
+    .main-content {
+        padding: 0 !important;
+    }
+    .form-card .form-row {
+        flex-direction: column;   /* stack fields */
+        gap: 8px;
+    }
+
+    .form-card .form-group {
+        width: 100% !important;
+    }
+    
+}
+
+.profile-card,
+.form-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;               /* centers the card */
+    padding-left: 15px;           /* equal spacing */
+    padding-right: 15px;
+}
+
+.form-group input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.required-field::after {
+    content: " *";
+    color: red;
+    font-weight: bold;
+}
+
+
+
+.error-text {
+    color: red;
+    font-size: 13px;
+    margin-top: 4px;
+    display: block;
+}
+
+.success-text {
+    color: green;
+    font-size: 13px;
+    margin-top: 4px;
+    display: block;
+}
+</style>
+
+<!-- SIDEBAR -->
+<div class="sidebar" style="background:#141a25; height:100vh; padding-top:80px; border-right:1px solid #2c3340; color:#c7cdd9;">
+    
+    <i class="fa fa-times close-sidebar" id="closeSidebar" style="position:absolute; top:20px; right:20px; cursor:pointer;"></i>
+
+    <!-- Profile + Company Name -->
+    <div style="display:flex; align-items:center; gap:12px; padding:0 15px; margin-bottom:10px;">
+        <img src="{% if employee and employee.emp_profile %}{{ employee.emp_profile.url }}{% else %}{% static 'images/defaultuser.jpg' %}{% endif %}" 
+            alt="Profile"
+            style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+        
+        <div>
+            <h3 style="margin:0; font-size:18px; color:#fff; text-align:left;">
+                {% if employee %}{{ employee.emp_name }}{% endif %}
+            </h3>
+            {% if position %}
+            <p style="margin:2px 0 0; font-size:14px; color:#9ca3af; text-align:left;">{{ position }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <hr style="border-color:#2c3340; margin:15px 0;">
+
+    <ul style="list-style:none; padding:0; margin:0;">
+        <li><a href="{% url 'employee_dashboard' %}"><i class="fa fa-tachometer"></i> Dashboard</a></li>
+    </ul>
+
+</div>
+
+<!-- TOP NAVBAR -->
+<div class="top-navbar" style="background: linear-gradient(90deg, #111827, #1e3a8a, #3b82f6); color:white; height:70px; display:flex; align-items:center; justify-content:flex-end; padding:0 20px; position:fixed; top:0; right:0; left:0; z-index:1000;">
+
+    <i class="fa fa-bars menu-icon" id="menuToggle" style="display:none;"></i>
+
+
+    <!-- Bell Icon -->
+    <div style="position: relative; display: inline-block;">
+        <i id="bellIcon" class="fa fa-bell" style="font-size:24px; cursor:pointer;"></i>
+        <span id="notifCount" 
+            style="position:absolute; top:-8px; right:-8px; background:red; border-radius:50%; padding:2px 6px; font-size:12px; display:none;">
+            0
+        </span>
+    </div>
+
+    <!-- Notification Box -->
+    <div id="notificationBox" class="notification-box" style="width:250px; position:absolute; top:70px; right:70px; border-radius:8px; border:1px solid #2e3645; display:none; padding:10px; background:#fff; z-index:999;">
+        <b>Notifications</b>
+        <hr style="border-color:#333;">
+        <div id="notificationList">
+            <p>No new notifications.</p>
+        </div>
+    </div>
+
+
+    {% if request.session.log_id %}
+    <div class="user-box" id="userBox">
+
+        <!-- Profile Icon -->
+        <i class="fa fa-user profile-icon"></i>
+
+        <!-- Username -->
+        <span class="user-name">{{ employee.emp_name }}</span>
+
+        <!-- Arrow -->
+        <i class="fa fa-caret-down arrow"></i>
+
+        <!-- Dropdown -->
+        <div id="userDropdown" class="user-dropdown">
+            <div class="dropdown-header">Profile</div>
+            <hr>
+            <a href="{% url 'employee_settings' %}">
+                <i class="fa fa-cog"></i>
+                Settings
+            </a>
+
+            <a href="{% url 'logout' %}">
+                <i class="fa fa-sign-out"></i>
+                Log out
+            </a>
+        </div>
+    </div>
+
+    {% else %}
+        <div class="user-box">
+            <a href="{% url 'login' %}" style="color:#d5d8e4; text-decoration:none;">Login</a>
+        </div>
+    {% endif %}
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <div class="settings-container">
+
+        <!-- LEFT CARD -->
+        <div class="profile-card">
+            <img id="profileImageDisplay" src="{% if employee.emp_profile %}{{ employee.emp_profile.url }}{% else %}{% static 'images/defaultuser.jpg' %}{% endif %}" alt="Profile">
+            <div class="profile-info">
+                <h3 id="displayName">{{ employee.emp_name }}</h3>
+                <p id="displayEmail"><i class="fa-solid fa-envelope"></i> {{ employee.emp_email }}</p>
+                <p id="displayPhone"><i class="fa-solid fa-phone"></i> {{ employee.emp_contact_no }}</p>
+                <p>Position: {{ position }}</p>
+                <p>Date of Join: {{ employee.emp_reg_date }}</p>
+            </div>
+            <div class="status-row center-status">
+                <span><b>Account Status</b></span>
+                <span class="verified-text">
+                    {% if employee.emp_active_status == 1 %}
+                        <i class="fa-solid fa-circle-check" style="color:green"></i> Verified
+                    {% else %}
+                        <i class="fa-regular fa-circle" style="color:red"></i> Unverified
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="status-row center-status">
+                <span><b>Employee Status</b></span>
+                <span class="verified-text">
+                    {% if employee.emp_verify_status == 1 %}
+                        <i class="fa-solid fa-circle-check" style="color:green"></i> Verified
+                    {% else %}
+                        <i class="fa-regular fa-circle" style="color:red"></i> Unverified
+                    {% endif %}
+                </span>
+            </div>
+
+        </div>
+
+        <!-- RIGHT CARD -->
+        <div class="form-card">
+            <h3>Employee Settings</h3>
+            <form id="employeeSettingsForm" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required-field">Name</label>
+                        <input type="text" name="emp_name" value="{{ employee.emp_name }}">
+                    </div>
+                    
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required-field">Email</label>
+                        <input type="email" name="emp_email" value="{{ employee.emp_email }}" id="emailInput" data-original="{{ employee.emp_email }}">
+                        <small id="emailError" class="error-text"></small>
+                    </div>
+                    <div class="form-group">
+                        <label class="required-field">Phone</label>
+                        <input type="text" name="emp_contact_no" value="{{ employee.emp_contact_no }}" id="phoneInput" data-original="{{ employee.emp_contact_no }}" pattern="[0-9]{10}" title="Enter 10 digit phone number">
+                        <small id="phoneError" class="error-text"></small>
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Address Line 1</label>
+                        <input type="text" name="address1" value="{{ employee.emp_address1 }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address Line 2</label>
+                        <input type="text" name="address2" value="{{ employee.emp_address2 }}">
+                    </div>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Address Line 3</label>
+                        <input type="text" name="address3" value="{{ employee.emp_address3 }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pincode</label>
+                        <input type="text" name="pincode" value="{{ employee.emp_pin }}">
+                    </div>
+                </div>
+
+                <!-- Row 6 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required-field">Location</label>
+                        <input type="text" name="location" required value="{{ employee.emp_location }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required-field">District</label>
+                        <input type="text" name="district" required value="{{ employee.emp_district }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required-field">State</label>
+                        <input type="text" name="state" required value="{{ employee.emp_state }}">
+                    </div>
+                </div>
+
+                <!-- Row 7 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required-field">Resume</label>
+                        <input type="file" name="resume" id="resumefileInput">
+
+                        <p id="resumeFileLabel" style="font-size: small;">
+                            {% if employee.emp_file %}
+                                Uploaded Resume: {{ employee.emp_file.name|cut:"employee_files/" }}
+                            {% else %}
+                                No resume uploaded
+                            {% endif %}
+                        </p>
+
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label class="required-field">Profile Image</label>
+                        <input type="file" name="profile_image" id="profileImageInput" accept="image/*" required>
+                    </div>
+                </div>
+
+                <br>
+                <button type="submit" style="padding:10px 20px; background:#1e3a8a; color:white; border:none; border-radius:6px;">Save Changes</button>
+            </form>
+
+            <p id="saveSuccess">✔ Employee profile updated successfully!</p>
+        </div>
+    </div>
+</div>
+
+
+<!-- validations -->
+<!-- Email & Phone Validations -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("employeeSettingsForm");
+    const emailInput = document.getElementById("emailInput");
+    const phoneInput = document.getElementById("phoneInput");
+    const emailError = document.getElementById("emailError");
+    const phoneError = document.getElementById("phoneError");
+
+    // Helper: Validate email
+    function validateEmail(email) {
+        const re = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+        return re.test(email);
+    }
+
+    // Helper: Validate phone
+    function validatePhone(phone) {
+        return /^[0-9]{10}$/.test(phone);
+    }
+
+    // Validate on input change
+    emailInput.addEventListener("input", function() {
+        if (!validateEmail(emailInput.value)) {
+            emailError.textContent = "Enter a valid email address.";
+        } else {
+            emailError.textContent = "";
+        }
+    });
+
+    phoneInput.addEventListener("input", function() {
+        if (!validatePhone(phoneInput.value)) {
+            phoneError.textContent = "Enter a 10-digit phone number.";
+        } else {
+            phoneError.textContent = "";
+        }
+    });
+
+    // Optional: Validate on form submit before sending
+    form.addEventListener("submit", function(e) {
+        let valid = true;
+        if (!validateEmail(emailInput.value)) {
+            emailError.textContent = "Enter a valid email address.";
+            valid = false;
+        }
+        if (!validatePhone(phoneInput.value)) {
+            phoneError.textContent = "Enter a 10-digit phone number.";
+            valid = false;
+        }
+        if (!valid) e.preventDefault(); // Stop form submission if invalid
+    });
+});
+</script>
+
+
+
+<!-- Save settings -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("employeeSettingsForm");
+    const resumeInput = document.getElementById("resumefileInput");
+    const resumeLabel = document.getElementById("resumeFileLabel");
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+
+        fetch("{% url 'save_employee_settings' %}", {
+            method: "POST",
+            body: formData,
+            headers: { "X-CSRFToken": "{{ csrf_token }}" }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                // Update profile info and resume label
+                document.getElementById("displayName").innerText = data.emp_name;
+                document.getElementById("displayEmail").innerText = data.emp_email;
+                document.getElementById("displayPhone").innerText = data.emp_contact_no;
+
+                if (data.profile_image) {
+                    document.getElementById("profileImageDisplay").src = data.profile_image + "?t=" + new Date().getTime();
+                }
+
+                if (data.resume_file) {
+                    const fileName = data.resume_file.split("/").pop(); 
+                    resumeLabel.innerText = "Uploaded Resume: " + fileName;
+                }
+
+                // Clear file input immediately
+                resumeInput.value = null; // better than ""
+                document.getElementById("profileImageInput").value = null;
+                
+                // Show success message
+                const saveSuccess = document.getElementById("saveSuccess");
+                saveSuccess.style.display = "block";
+                setTimeout(() => { saveSuccess.style.display = "none"; }, 2500);
+            }
+        })
+        .catch(error => {
+            console.error("Error saving employee settings:", error);
+        });
+    });
+});
+</script>
+
+
+
+<!-- navbar & Sidebar -->
+<script>
+    //bell icon
+    document.addEventListener("DOMContentLoaded", function() {
+        const bell = document.getElementById("bellIcon");
+        const box = document.getElementById("notificationBox");
+        const list = document.getElementById("notificationList");
+        const countBadge = document.getElementById("notifCount");
+
+        // Toggle notification box
+        bell.addEventListener("click", () => {     
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        });
+
+        // Close notification box when clicking outside
+        document.addEventListener("click", (event) => {
+            const isClickInsideNotification = box.contains(event.target);
+            const isBellClick = bell.contains(event.target);
+
+            if (!isClickInsideNotification && !isBellClick) {
+                box.style.display = "none";
+            }
+        });
+
+    });
+
+    const sidebar = document.querySelector(".sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+    const closeSidebar = document.getElementById("closeSidebar");
+
+    // Open sidebar
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.add("active");
+    });
+
+    // Close sidebar
+    closeSidebar.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+    });
+
+
+    // User dropdown toggle
+    const userBox = document.getElementById("userBox");
+    if (userBox) {
+        userBox.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const dropdown = document.getElementById("userDropdown");
+            dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", function () {
+            const dropdown = document.getElementById("userDropdown");
+            if(dropdown) dropdown.style.display = "none";
+        });
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,383 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block nav_button %}
+<a href="{% url 'home' %}">Home</a>
+{% endblock %}
+
+{% block content %}
+<style>
+    .register-container {
+        margin-top: 80px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 60px;
+    }
+
+    .register-box {
+        background: #ffffff;
+        padding: 40px;
+        width: 100%;
+        max-width: 700px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        color: rgb(0, 0, 0);
+    }
+
+    .register-box h2 {
+        margin-bottom: 25px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 600;
+        color: white;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 12px;
+        border: 1px solid #44445a;
+        background: #ffffff;
+        border-radius: 8px;
+        color: rgb(9, 9, 9);
+        font-size: 15px;
+    }
+
+    .form-group input::placeholder {
+        color: #9797a8;
+    }
+
+    .full-width {
+        grid-column: span 2;
+    }
+
+    .register-box button {
+        width: 100%;
+        padding: 12px;
+        background: #3b82f6;
+        border: none;
+        color: white;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+
+    .register-box button:hover {
+        opacity: 0.9;
+    }
+
+    .bottom-text {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .bottom-text a {
+        color: #60a5fa;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .required {
+        color: red;
+        font-weight: bold;
+    }
+
+    @media (max-width: 576px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        .full-width {
+            grid-column: span 1;
+        }
+    }
+    /* Inline validation styling */
+    .error-message {
+        color: red;
+        font-size: 13px;
+        margin-top: 3px;
+        display: none;
+    }
+    .valid {
+        border-color: green;
+    }
+    .invalid {
+        border-color: red;
+    }
+
+</style>
+
+<div class="register-container">
+    <div class="register-box">
+        <h2>Employee Register</h2>
+
+        {% if messages %}
+            <div style="background:#fee2e2;border:1px solid #fca5a5;padding:10px;color:#b91c1c;border-radius:6px;margin-bottom:15px;text-align:center;">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Company Identifier ID <span class="required">*</span></label>
+                    <input type="text" id="company_id" name="company_id" placeholder="Enter Company ID" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Choose Department <span class="required">*</span></label>
+                    <select id="department" name="department" required disabled>
+                        <option value="">-- select --</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Choose Designation <span class="required">*</span></label>
+                    <select id="designation" name="designation" required disabled>
+                        <option value="">-- select --</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Employee Name <span class="required">*</span></label>
+                    <input type="text" name="employee_name" placeholder="Full Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact No <span class="required">*</span></label>
+                    <input type="text" name="contact_no" placeholder="Mobile Number" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" name="email" placeholder="Enter Email" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Username <span class="required">*</span></label>
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Password <span class="required">*</span></label>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <small style="color:#474646;">Must contain: 6 chars, upper, lower, digit & special character.</small>
+                </div>
+
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="bottom-text">
+            Already have an account? <a href="{% url 'login' %}">Sign In</a>
+        </div>
+    </div>
+</div>
+
+<!-- validations -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+    const contactInput = document.querySelector("input[name='contact_no']");
+    const emailInput = document.querySelector("input[name='email']");
+    const passwordInput = document.querySelector("input[name='password']");
+    const usernameInput = document.querySelector("input[name='username']");
+
+    function createErrorElement(input) {
+        let error = input.parentNode.querySelector(".error-message");
+        if (!error) {
+            error = document.createElement("div");
+            error.classList.add("error-message");
+            input.parentNode.appendChild(error);
+        }
+        return error;
+    }
+
+    // Debounce (wait until user stops typing)
+    function debounce(func, delay) {
+        let timer;
+        return function (...args) {
+            clearTimeout(timer);
+            timer = setTimeout(() => func.apply(this, args), delay);
+        };
+    }
+
+    // AJAX validation
+    function checkExists(input, url, message) {
+        const value = input.value.trim();
+        if (!value) return;
+
+        fetch(`${url}?${input.name}=${encodeURIComponent(value)}`)
+            .then(res => res.json())
+            .then(data => {
+                const error = createErrorElement(input);
+                if (data.exists) {
+                    input.classList.add("invalid");
+                    error.textContent = message;
+                    error.style.display = "block";
+                } else {
+                    input.classList.remove("invalid");
+                    error.style.display = "none";
+                }
+            });
+    }
+
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    const strongPasswordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
+    let usernameEdited = false;
+
+    // Username auto-fill from email
+    emailInput.addEventListener("input", () => {
+        if (!usernameEdited) usernameInput.value = emailInput.value.trim();
+    });
+    usernameInput.addEventListener("input", () => { usernameEdited = true; });
+
+    // Contact validation + duplicate check
+    contactInput.addEventListener("input", debounce(function () {
+        const error = createErrorElement(this);
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
+
+        if (this.value.length !== 10) {
+            this.classList.add("invalid");
+            error.textContent = "Contact number must be 10 digits.";
+            error.style.display = "block";
+        } else {
+            this.classList.remove("invalid");
+            error.style.display = "none";
+            checkExists(this, "/check-phone/", "Phone number already exists.");
+        }
+    }, 500));
+
+    // Email validation + duplicate check
+    emailInput.addEventListener("input", debounce(function () {
+        const error = createErrorElement(this);
+
+        if (!emailRegex.test(this.value)) {
+            this.classList.add("invalid");
+            error.textContent = "Invalid email. Use format: example@gmail.com";
+            error.style.display = "block";
+        } else {
+            this.classList.remove("invalid");
+            error.style.display = "none";
+            checkExists(this, "/check-email/", "Email already exists.");
+        }
+    }, 500));
+
+    // Password validation
+    passwordInput.addEventListener("input", function () {
+        const error = createErrorElement(this);
+        if (!strongPasswordRegex.test(this.value)) {
+            this.classList.add("invalid");
+            error.innerHTML = `
+                Password must contain:<br>
+                • 1 uppercase letter<br>
+                • 1 lowercase letter<br>
+                • 1 number<br>
+                • 1 special character<br>
+                • Min 6 characters
+            `;
+            error.style.display = "block";
+        } else {
+            this.classList.remove("invalid");
+            error.style.display = "none";
+        }
+    });
+
+    // Prevent form submission if any validation fails
+    form.addEventListener("submit", function (e) {
+        if (form.querySelector(".invalid")) {
+            e.preventDefault();
+            alert("Please fix the errors before submitting.");
+        }
+    });
+});
+</script>
+
+
+
+<!-- dropdown population -->
+<script>
+    // When Company ID is entered
+    document.getElementById("company_id").addEventListener("input", function () {
+        let companyId = this.value.trim();
+
+        if (companyId === "") {
+            resetDropdown("department");
+            resetDropdown("designation");
+            return;
+        }
+
+        fetch(`/get-departments/${companyId}/`)
+            .then(response => response.json())
+            .then(data => {
+                populateDropdown("department", data.departments);
+            });
+    });
+
+    // When Department is selected
+    document.getElementById("department").addEventListener("change", function () {
+        let departmentId = this.value;
+
+        if (departmentId === "") {
+            resetDropdown("designation");
+            return;
+        }
+
+        fetch(`/get-designations/${departmentId}/`)
+            .then(response => response.json())
+            .then(data => {
+                populateDropdown("designation", data.designations);
+            });
+    });
+
+    // Helper function to clean and disable dropdown
+    function resetDropdown(id) {
+        let element = document.getElementById(id);
+        element.innerHTML = '<option value="">-- select --</option>';
+        element.disabled = true;
+    }
+
+    // Populate dropdown
+    function populateDropdown(id, items) {
+        let dropdown = document.getElementById(id);
+        dropdown.innerHTML = '<option value="">-- select --</option>';
+
+        if (items.length > 0) {
+            items.forEach(item => {
+                let option = document.createElement("option");
+                option.value = item.id;
+                option.textContent = item.name;
+                dropdown.appendChild(option);
+            });
+            dropdown.disabled = false;
+        } else {
+            dropdown.disabled = true;
+        }
+    }
+</script>
+
+
+
+{% endblock %}

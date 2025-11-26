@@ -1,0 +1,64 @@
+def save_edit_product(request):
+    if request.method != "POST":
+        return JsonResponse({"success": False, "message": "Invalid request."}, status=400)
+
+    try:
+        old_sku = request.POST.get("oldsku")  # ✅ Get the original SKU (hidden field)
+        new_sku = request.POST.get("newsku") or old_sku
+
+        if not old_sku:
+            return JsonResponse({"success": False, "message": "Missing old SKU."}, status=400)
+
+        product = Product.objects.filter(code_or_sku=old_sku).first()
+        if not product:
+            return JsonResponse({"success": False, "message": f"Product with SKU '{old_sku}' not found."}, status=404)
+
+        # ✅ If SKU changed, check for duplicates before updating
+        if new_sku != old_sku:
+            if Product.objects.filter(code_or_sku=new_sku).exclude(pk=product.pk).exists():
+                return JsonResponse({"success": False, "message": f"SKU '{new_sku}' already exists."}, status=400)
+            product.code_or_sku = new_sku
+
+        # --- Helper for numeric fields ---
+        def parse_num(value):
+            try:
+                return float(str(value).replace('₹', '').replace(',', ''))
+            except (ValueError, TypeError):
+                return 0
+
+        # --- Update product fields ---
+        product.unit_price = parse_num(request.POST.get("unitprice"))
+        product.cost = parse_num(request.POST.get("cost"))
+        product.price_cost_difference = product.unit_price - product.cost
+        product.name = request.POST.get("name", product.name)
+        product.is_service = request.POST.get("isservice") == "true"
+        product.stock = int(request.POST.get("stock") or 0)
+        product.low_stock_warning_limit = int(request.POST.get("lowstock") or 0)
+        product.warehouse = request.POST.get("warehouse", "")
+        product.private_notes = request.POST.get("notes", "")
+        product.taxable_tax1_rate = request.POST.get("tax1") == "true"
+        product.taxable_tax2_rate = request.POST.get("tax2") == "true"
+        product.status = "Active" if request.POST.get("isactive") == "true" else "Inactive"
+        product.pcs_or_weight = request.POST.get("pcsweight", product.pcs_or_weight)
+
+        # --- Category ---
+        category_name = (request.POST.get("category") or "").strip()
+        if category_name:
+            category, _ = ProductCategory.objects.get_or_create(category=category_name)
+            product.category = category
+
+        # --- Image ---
+        if "imageInput" in request.FILES:
+            product.image = request.FILES["imageInput"]
+
+        product.save()
+
+        return JsonResponse({
+            "success": True,
+            "message": "Product updated successfully.",
+            "updated_sku": product.code_or_sku
+        })
+
+    except Exception as e:
+        print("Error updating product:", e)
+        return JsonResponse({"success": False, "message": str(e)}, status=500)

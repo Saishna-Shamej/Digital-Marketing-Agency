@@ -1,0 +1,1172 @@
+{% extends "home.html" %}
+{% load static %}
+{% block content %}
+
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pV6r+...== " crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<style>
+/* ----------------------------- */
+/* SIDEBAR */
+/* ----------------------------- */
+.sidebar {
+    width: 240px;
+    background: #141a25;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 80px;
+    border-right: 1px solid #2c3340;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px 25px;
+    color: #c7cdd9;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.sidebar a:hover {
+    background: #1f2633;
+}
+
+/* ----------------------------- */
+/* NAVBAR */
+/* ----------------------------- */
+/* NAVBAR */
+.top-navbar {
+    height: 70px;
+    background: #1f2430;
+    margin-left: 240px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-bottom: 1px solid #2c3340;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 240px;
+}
+
+/* Bell Icon */
+.nav-icon {
+    margin-right: 20px;
+    cursor: pointer;
+    font-size: 22px;
+    color: #cbd3e4;
+}
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #d5d8e4;
+    position: relative;
+    margin-left: 15px;
+}
+
+.user-box .profile-icon {
+    font-size: 18px;
+}
+
+.user-box .arrow {
+    font-size: 14px;
+    color: #9aa2b1;
+}
+
+/* DROPDOWN */
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    border: 1px solid #2d333f;
+    border-radius: 10px;
+    min-width: 170px;
+    padding: 8px 0;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 50;
+    background-color: white;
+    color: #0b0b0b;
+}
+
+/* Header */
+.user-dropdown .dropdown-header {
+    color: #0b0b0b;
+    font-size: 15px;
+    padding: 6px 15px;
+    padding-bottom: 10px;
+}
+
+/* Links */
+.user-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    color: #161616;
+    text-decoration: none;
+    font-size: 14px;
+    
+}
+
+.user-dropdown a:hover {
+    background: #e5e7e9;
+}
+
+/* Icons inside dropdown */
+.user-dropdown a i {
+    width: 18px;
+    font-size: 15px;
+}
+
+/* Notification Box */
+.notification-box {
+    width: 250px;
+    background-color: white;
+    position: absolute;
+    top: 60px;
+    right: 70px;
+    border-radius: 8px;
+    border: 1px solid #2e3645;
+    display: none;
+    padding: 15px;
+    color: #0b0b0b;
+}
+
+
+
+@media (max-width: 992px) {
+
+    /* SIDEBAR COLLAPSE */
+    .sidebar {
+        width: 200px;
+    }
+
+    .top-navbar {
+        left: 200px;
+        margin-left: 0;
+    }
+
+    .main-content {
+        margin-left: 200px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    /* Sidebar goes off-screen */
+    .sidebar {
+        position: fixed;
+        left: -240px;
+        transition: left 0.3s ease;
+        z-index: 2000;
+    }
+
+    /* Show sidebar when active */
+    .sidebar.active {
+        left: 0;
+    }
+
+    /* Top navbar becomes full width */
+    .top-navbar {
+        left: 0 !important;
+        margin-left: 0;
+        justify-content: space-between;
+        padding: 0 15px;
+    }
+
+    /* Add menu icon to open sidebar */
+    .menu-icon {
+        display: block;
+        font-size: 22px;
+        cursor: pointer;
+        color: white;
+        margin-right: auto;
+        margin-left: 0;
+    }
+
+    /* Username smaller */
+    .user-box .user-name {
+        font-size: 14px;
+    }
+
+    .nav-icon {
+        font-size: 18px;
+        margin-right: 10px;
+    }
+
+    /* Notification box reposition */
+    .notification-box {
+        right: 10px !important;
+        top: 70px;
+    }
+
+    /* Main content full width */
+    .main-content {
+        margin-left: 0 !important;
+        margin-top: 85px;
+        padding: 15px;
+    }
+}
+/* Close icon inside sidebar */
+.close-sidebar {
+    font-size: 22px;
+    color: #c7cdd9;
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: none; /* hidden on desktop */
+}
+
+/* Mobile View */
+@media (max-width: 700px) {
+
+    /* Show the bars icon in navbar */
+    #menuToggle {
+        display: inline-block !important;
+        color: white;
+        font-size: 22px;
+    }
+
+    /* Sidebar hidden initially */
+    .sidebar {
+        left: -260px;
+        transition: left 0.3s ease;
+        z-index: 3000;
+    }
+
+    /* Show sidebar when active */
+    .sidebar.active {
+        left: 0;
+    }
+
+    /* Close icon visible inside sidebar */
+    .close-sidebar {
+        display: block;
+    }
+
+    /* Main content shift removed on mobile */
+    .main-content {
+        margin-left: 0;
+    }
+
+    .top-navbar {
+        margin-left: 0 !important;
+        left: 0 !important;
+    }
+}
+/* DASHBOARD CARDS */
+/* Two-column layout */
+.main-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-left: 240px;
+    margin-top: 90px !important;
+    padding: 25px;
+    color: white;
+}
+
+/* Left side card container */
+.dashboard-cards {
+    display: flex;
+    flex-direction: column;    /* Stack cards vertically */
+    gap: 15px;
+    width: 30%;
+    color: black;
+}
+
+/*.dashboard-cards .card:first-child {
+    margin-top: 20px;
+}*/
+
+
+/* Individual card */
+.dashboard-cards .card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-cards .card:hover {
+    transform: translateY(-4px);
+}
+
+/* Right side table container */
+#departmentTable {
+    width: 70%;
+    
+}
+
+/* Table styling */
+.dept-table {
+    width: 100%;
+    background: #fcfcfc;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    color: black;
+}
+
+.dept-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dept-table th,
+.dept-table td {
+    padding: 10px 12px; /* Same spacing for both */
+    text-align: center;
+    vertical-align: middle;
+    font-weight: normal; /* Overrides default bold in th */
+}
+
+.dept-table th {
+    font-weight: 600; /* Or 'bold' if preferred */
+}
+
+.status-icon {
+    font-size: 18px;
+}
+
+.status-icon.active {
+    color: #28a745; /* Green */
+}
+
+.status-icon.inactive {
+    color: #dc3545; /* Red */
+}
+
+.edit-icon,
+.delete-icon {
+    color: #007bff;  /* blue */
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-right: 5px;   /* 👉 small gap */
+}
+
+.edit-icon:hover,
+.delete-icon:hover {
+    color: #0056b3;  /* darker blue on hover */
+}
+
+
+
+#addDepartmentForm {
+    display: none;
+    background: #ffffff;       /* White background */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    width: 70%;
+    color: black;              /* Text color black */
+}
+
+#addDepartmentForm h3 {
+    color: black;
+    margin-bottom: 15px;
+}
+
+#addDepartmentForm .form-group {
+    margin-bottom: 15px; /* space between each form group */
+}
+
+#addDepartmentForm .form-group label {
+    display: block;
+    color: black;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+#addDepartmentForm .form-group input,
+#addDepartmentForm .form-group textarea {
+    width: 97%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;   /* Light border */
+    background: #f9f9f9;      /* Light input background */
+    color: black;
+    font-size: 14px;
+}
+
+#addDepartmentForm .save-btn {
+    padding: 8px 16px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+#addDepartmentForm .save-btn {
+    background: #28a745;
+    color: white;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;          /* ❗ Must be here */
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+
+.modal-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    width: 400px;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Hide modal initially */
+.hidden {
+    display: none !important;
+}
+
+
+/* Heading */
+.modal-box h3 {
+    margin-top: 0;
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Form Fields */
+#deptEditForm label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 500;
+    color: #444;
+}
+
+#deptEditForm input,
+#deptEditForm textarea {
+    width: 95%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+#deptEditForm input:focus,
+#deptEditForm textarea:focus {
+    border-color: #007bff;
+}
+
+/* Button Container */
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+/* Buttons */
+.save-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.save-btn:hover {
+    background: #0056b3;
+}
+
+.close-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-btn:hover {
+    background: #b52a38;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* DASHBOARD CARDS */
+
+@media (max-width: 700px) {
+    /* Ensure no full page scroll */
+     body, html {
+        overflow-x: hidden;   /* Prevent horizontal scroll */
+        overflow-y: auto;     /* Allow vertical scroll */
+    }
+
+    .main-content {
+        flex-direction: column;   /* Cards on top, table below */
+        margin-left: 0;
+        margin-top: 90px !important;
+        height: calc(100vh - 90px); /* Take full available height */
+        overflow-y: auto;              /* Scroll only the table */
+        overflow-x: hidden;
+    }
+
+    /* Cards remain fixed at top */
+    .dashboard-cards {
+        flex-shrink: 0;
+        width: 100%;
+    }
+
+    /* Make only the table vertically scrollable */
+    #departmentTable {
+        flex-grow: 1;                   /* Expand to fill remaining space */
+        width: 100%;
+        margin-top: 15px;
+        overflow-y: auto;              /* Scroll only the table */
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        display: block;
+        height: 55vh; /* Tuned to your layout */
+    }
+
+    /* Set a fixed width if needed to enable x-scroll */
+    #departmentTable table {
+        width: 800px; /* Or 100% if fully responsive */
+    }
+}
+
+/* Full width fields on small devices */
+@media (max-width: 700px) {
+    #addDepartmentForm {
+        width: 87% !important;
+        margin-top: 15px;
+    }
+
+    #addDepartmentForm .form-group input,
+    #addDepartmentForm .form-group textarea {
+        width: 91% !important; /* Full width */
+    }
+}
+
+/* Fix table padding in responsive view */
+@media (max-width: 700px) {
+
+    /* Ensure the container has inner spacing */
+    #departmentTable {
+        padding: 10px !important;
+        width: 100% !important;
+        box-sizing: border-box !important; /* Prevent content from extending outside */
+        overflow-x: auto !important; /* Safe scroll if needed */
+    }
+
+    /* Proper spacing inside table */
+    .dept-table {
+        width: 100% !important;
+        border-collapse: collapse;
+    }
+
+    /* Fix right side spacing */
+    .dept-table th,
+    .dept-table td {
+        padding: 8px 12px !important;
+        white-space: nowrap; /* Avoid text breaking weirdly */
+    }
+}
+</style>
+
+
+<!-- SIDEBAR -->
+<div class="sidebar" style="background:#141a25; height:100vh; padding-top:80px; border-right:1px solid #2c3340; color:#c7cdd9;">
+    
+    <i class="fa fa-times close-sidebar" id="closeSidebar" style="position:absolute; top:20px; right:20px; cursor:pointer;"></i>
+
+    <!-- Profile + Company Name -->
+    <div style="display:flex; align-items:center; gap:12px; padding:0 15px; margin-bottom:10px;">
+        <img src="{% if business.company_image %}{{ business.company_image.url }}{% else %}{% static 'images/defaultuser.jpg' %}{% endif %}"
+            alt="Profile"
+            style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+        
+        <div>
+            <h3 style="margin:0; font-size:18px; color:#fff; text-align:left;">{{ business.company_name }}</h3>
+            {% if position %}
+            <p style="margin:2px 0 0; font-size:14px; color:#9ca3af; text-align:left;">{{ position }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <hr style="border-color:#2c3340; margin:15px 0;">
+
+    <!-- Sidebar Links -->
+    <ul style="list-style:none; padding:0; margin:0;">
+
+        <!-- Dashboard -->
+        <li>
+            <a href="{% url 'business_home' %}" 
+                style="display:block; padding:12px 20px; color:#c7cdd9; text-decoration:none;">
+                <i class="fa fa-tachometer"></i> Dashboard
+            </a>
+        </li>
+
+        <!-- Company -->
+        <li style="position:relative;">
+            <div id="companyToggle" style="display:flex; justify-content:space-between; align-items:center; padding:12px 20px; cursor:pointer;">
+                <span><i class="fa fa-building"></i> Company</span>
+                <i id="companyArrow" class="fa fa-chevron-down"></i>
+            </div>
+
+            <!-- Dropdown Items -->
+            <ul id="companyDropdown" style="list-style:none; padding-left:30px; max-height:0; overflow:hidden; transition:max-height 0.3s ease;">
+                <li><a href="{% url 'login_request' %}" style="display:block; padding:8px 0; color:#c7cdd9; text-decoration:none;">Login Request</a></li>
+                <li><a href="{% url 'department' %}" style="display:block; padding:8px 0; color:#c7cdd9; text-decoration:none;">Departments</a></li>
+                <li><a href="{% url 'designation' %}" style="display:block; padding:8px 0; color:#c7cdd9; text-decoration:none;">Designations</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+
+<!-- TOP NAVBAR -->
+<div class="top-navbar" style="background: linear-gradient(90deg, #111827, #1e3a8a, #3b82f6); color:white; height:70px; display:flex; align-items:center; justify-content:flex-end; padding:0 20px; position:fixed; top:0; right:0; left:0; z-index:1000;">
+
+    <i class="fa fa-bars menu-icon" id="menuToggle" style="display:none;"></i>
+
+
+    <!-- Bell Icon -->
+    <div style="position: relative; display: inline-block;">
+        <i id="bellIcon" class="fa fa-bell" style="font-size:24px; cursor:pointer;"></i>
+        <span id="notifCount" 
+            style="position:absolute; top:-8px; right:-8px; background:red; border-radius:50%; padding:2px 6px; font-size:12px; display:none;">
+            0
+        </span>
+    </div>
+
+    <!-- Notification Box -->
+    <div id="notificationBox" class="notification-box" style="width:250px; position:absolute; top:70px; right:70px; border-radius:8px; border:1px solid #2e3645; display:none; padding:10px; background:#fff; z-index:999;">
+        <b>Notifications</b>
+        <hr style="border-color:#333;">
+        <div id="notificationList">
+            <p>No new notifications.</p>
+        </div>
+    </div>
+
+    {% if request.session.log_id %}
+    <div class="user-box" id="userBox">
+
+        <!-- Profile Icon -->
+        <i class="fa fa-user profile-icon"></i>
+
+        <!-- Username -->
+        <span class="user-name">{{ business.owner_fname }} {{ business.owner_lname }}</span>
+
+        <!-- Arrow -->
+        <i class="fa fa-caret-down arrow"></i>
+
+        <!-- Dropdown -->
+        <div id="userDropdown" class="user-dropdown">
+            <div class="dropdown-header">Profile</div>
+            <hr>
+            <a href="{% url 'settings' %}">
+                <i class="fa fa-cog"></i>
+                Settings
+            </a>
+
+            <a href="{% url 'logout' %}">
+                <i class="fa fa-sign-out"></i>
+                Log out
+            </a>
+        </div>
+    </div>
+
+    {% else %}
+        <div class="user-box">
+            <a href="{% url 'login' %}" style="color:#d5d8e4; text-decoration:none;">Login</a>
+        </div>
+    {% endif %}
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- Dashboard Cards -->
+    <div class="dashboard-cards">
+        <!-- Departments Card -->
+        <div class="card dept-card" id="DepartmentBtn">
+            <i class="fa fa-sitemap"></i>
+            <h3>Departments</h3>
+            <small>View all registered departments</small>
+        </div>
+
+        <!-- Add Department Card -->
+        <div class="card add-dept-card" id="addDepartmentBtn">
+            <i class="fa fa-plus-circle"></i>
+            <h3>Add Department</h3>
+            <small>Register a new department</small>
+        </div>
+    </div>
+
+    <!-- Department Table -->
+    <div id="departmentTable" class="card dept-card">
+        <h3 style="color: black; margin-bottom: 10px;">Departments</h3>
+        <table class="dept-table">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Registration Date</th>
+                    <th>Department Name</th>
+                    <th>Active</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if departments %}
+                    {% for d in departments %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ d.dept_reg_date }}</td>
+                        <td>
+                            {{ d.dept_name }}
+                            <!-- Hidden inputs for edit modal -->
+                            <input type="hidden" class="hidden-id" value="{{ d.id }}">
+                            <input type="hidden" class="hidden-name" value="{{ d.dept_name }}">
+                            <input type="hidden" class="hidden-description" value="{{ d.dept_content }}">
+                        </td>
+
+                        <td>
+                            {% if d.dept_active_status == 1 %}
+                                <i class="fa-solid fa-circle-check status-icon active"></i>
+                            {% else %}
+                                <i class="fa-solid fa-circle-xmark status-icon inactive"></i>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="#" class="edit-btn"><i class="fa fa-edit edit-icon"></i></a>
+                            <a href="#" class="delete-btn" data-id="{{ d.id }}" onclick="return false;">
+                                <i class="fa fa-trash delete-icon"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr id="noDeptRow">
+                        <td colspan="5" style="text-align:center;">No departments found</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+
+    <!-- Add Department Form -->
+    <div id="addDepartmentForm" style="display: none;">
+        <h3>Add Department</h3>
+        <form method="POST" id="deptForm" action="">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Department Name</label>
+                <input type="text" name="dept_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="dept_content"></textarea>
+            </div>
+
+            <button type="submit" class="save-btn">Save</button>
+        </form>
+    </div>
+
+</div>
+
+
+<!-- toggle form& table & add -->
+<script>
+// Toggle form and table
+document.getElementById("addDepartmentBtn").addEventListener("click", function () {
+    document.getElementById("departmentTable").style.display = "none";
+    document.getElementById("addDepartmentForm").style.display = "block";
+});
+
+document.getElementById("DepartmentBtn").addEventListener("click", function () {
+    document.getElementById("departmentTable").style.display = "block";
+    document.getElementById("addDepartmentForm").style.display = "none";
+});
+
+// AJAX Submit
+document.getElementById("deptForm").addEventListener("submit", function (e) {
+    e.preventDefault();  // Stop page reload
+
+    let form = this;
+    let formData = new FormData(form);
+
+    fetch("", {
+        method: "POST",
+        headers: {
+            "X-Requested-With": "XMLHttpRequest"
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+
+            const tbody = document.querySelector(".dept-table tbody");
+
+            const noDeptRow = document.getElementById("noDeptRow");
+            if (noDeptRow) noDeptRow.remove();
+
+            const rowCount = tbody.rows.length + 1;
+
+            const newRow = `
+                <tr>
+                    <td>${rowCount}</td>
+                    <td>${data.dept_reg_date}</td>
+                    <td>
+                        ${data.dept_name}
+                        <!-- Hidden inputs for edit modal -->
+                        <input type="hidden" class="hidden-id" value="${data.id}">
+                        <input type="hidden" class="hidden-name" value="${data.dept_name}">
+                        <input type="hidden" class="hidden-description" value="${data.dept_content}">
+                    </td>
+                    <td>
+                        ${
+                            data.dept_active_status == 1
+                                ? '<i class="fa-solid fa-circle-check status-icon active"></i>'
+                                : '<i class="fa-solid fa-circle-xmark status-icon inactive"></i>'
+                        }
+                    </td>
+                    <td>
+                        <a href="#" class="edit-btn"><i class="fa fa-edit edit-icon"></i></a>
+                        <a href="#" class="delete-btn" data-id="${data.id}" onclick="return confirm('Are you sure?')">
+                            <i class="fa fa-trash delete-icon"></i>
+                        </a>
+                    </td>
+                </tr>
+            `;
+
+            tbody.insertAdjacentHTML("beforeend", newRow);
+
+            // Reset form and switch to table view
+            form.reset();
+            document.getElementById("addDepartmentForm").style.display = "none";
+            document.getElementById("departmentTable").style.display = "block";
+        } else {
+            alert(data.message || "Failed to add department");
+            return;
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        alert("Something went wrong!");
+    });
+});
+</script>
+
+<!-- Edit Modal -->
+<div id="deptEditModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <h3>Edit Department</h3>
+
+        <form id="deptEditForm">
+            {% csrf_token %}
+            <input type="hidden" id="editDeptId" name="id">
+
+            <!-- Department Name -->
+            <label>Department Name</label>
+            <input type="text" id="editDeptName" name="dept_name" required>
+
+            <!-- Description -->
+            <label>Description</label>
+            <textarea id="editDeptContent" name="dept_content"></textarea>
+
+            <div class="button-container">
+                <button type="button" id="closeDeptModal" class="close-btn">Close</button>
+                <button type="submit" id="saveDeptModal" class="save-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- edit modal script -->
+<script>
+document.addEventListener("click", function (e) {
+    const editBtn = e.target.closest(".edit-btn");
+    if (editBtn) {
+        e.preventDefault();
+        const row = editBtn.closest("tr");
+
+        // Set values
+        document.getElementById("editDeptId").value = row.querySelector(".hidden-id").value;
+        document.getElementById("editDeptName").value = row.querySelector(".hidden-name").value;
+        document.getElementById("editDeptContent").value = row.querySelector(".hidden-description").value;
+
+        // Show modal
+        document.getElementById("deptEditModal").classList.remove("hidden");
+    }
+});
+
+// Close modal
+document.getElementById("closeDeptModal").onclick = function () {
+    document.getElementById("deptEditModal").classList.add("hidden");
+};
+
+// Handle Edit Form Submission
+document.getElementById("deptEditForm").onsubmit = function (e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    fetch("{% url 'update_department' %}", {
+        method: "POST",
+        headers: {
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRFToken": csrftoken
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert("Department updated successfully!");
+            window.location.reload();
+        } else {
+            alert("Error: " + data.error);
+        }
+    })
+    .catch(error => console.error("Error occurred:", error));
+};
+
+</script>
+
+<!-- delete department -->
+<script>
+document.addEventListener("click", function (e) {
+    if (e.target.closest(".delete-btn")) {
+        e.preventDefault();
+        
+        const deptId = e.target.closest(".delete-btn").dataset.id;
+        if (!confirm("Are you sure you want to delete this department?")) {
+            return;
+        }
+
+        const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        fetch("{% url 'delete_department' %}", {
+            method: "POST",
+            headers: {
+                "X-Requested-With": "XMLHttpRequest",
+                "X-CSRFToken": csrftoken
+            },
+            body: JSON.stringify({ id: deptId })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Department deleted successfully!");
+                window.location.reload();
+            } else {
+                alert("Error: " + data.error);
+            }
+        })
+        .catch(error => console.error("Error:", error));
+    }
+});
+</script>
+
+
+<!-- sidebar company dropdown -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const companyToggle = document.getElementById("companyToggle");
+    const companyDropdown = document.getElementById("companyDropdown");
+    const companyArrow = document.getElementById("companyArrow");
+
+    companyToggle.addEventListener("click", function () {
+        if (companyDropdown.style.maxHeight === "0px" || companyDropdown.style.maxHeight === "") {
+            companyDropdown.style.maxHeight = "150px"; // OPEN
+            companyArrow.classList.remove("fa-chevron-down");
+            companyArrow.classList.add("fa-chevron-up");
+        } else {
+            companyDropdown.style.maxHeight = "0px"; // CLOSE
+            companyArrow.classList.remove("fa-chevron-up");
+            companyArrow.classList.add("fa-chevron-down");
+        }
+    });
+});
+</script>
+
+<!-- sidebar navbar toggle -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const bell = document.getElementById("bellIcon");
+        const box = document.getElementById("notificationBox");
+        const list = document.getElementById("notificationList");
+        const countBadge = document.getElementById("notifCount");
+
+        // Toggle notification box
+        bell.addEventListener("click", () => {
+            
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        });
+
+        // Close notification box when clicking outside
+        document.addEventListener("click", (event) => {
+            const isClickInsideNotification = box.contains(event.target);
+            const isBellClick = bell.contains(event.target);
+
+            if (!isClickInsideNotification && !isBellClick) {
+                box.style.display = "none";
+            }
+        });
+
+        let notifications = [];
+
+        // Function to render notifications
+        function renderNotifications() {
+            list.innerHTML = "";
+            if (notifications.length === 0) {
+                list.innerHTML = "<p>No new notifications.</p>";
+                countBadge.style.display = "none";
+            } else {
+                notifications.forEach((notif, index) => {
+                    const div = document.createElement("div");
+                    div.style.borderBottom = "1px solid #ddd";
+                    div.style.padding = "5px 0";
+                    div.innerHTML = `
+                        <span><b>${notif.head}</b>: ${notif.content}</span>
+                        <span style="float:right; cursor:pointer; color:red;" data-index="${index}">&times;</span>
+                        <br><small style="color:#666;">${notif.date} ${notif.time}</small>
+                    `;
+                    list.appendChild(div);
+                });
+                countBadge.textContent = notifications.length;
+                countBadge.style.display = "inline-block";
+
+                // Close/delete button for each notification
+                list.querySelectorAll("span[data-index]").forEach(closeBtn => {
+                    closeBtn.addEventListener("click", (e) => {
+                        const idx = e.target.getAttribute("data-index");
+                        // Optional: mark as read in backend via AJAX
+                        const notifId = notifications[idx].id; // if your JSON includes id
+
+                        function getCookie(name) {
+                            let cookieValue = null;
+                            if (document.cookie && document.cookie !== "") {
+                                const cookies = document.cookie.split(";");
+                                for (let i = 0; i < cookies.length; i++) {
+                                    const cookie = cookies[i].trim();
+                                    // If this cookie string starts with the name we want
+                                    if (cookie.substring(0, name.length + 1) === (name + "=")) {
+                                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                                        break;
+                                    }
+                                }
+                            }
+                            return cookieValue;
+                        }
+
+                        fetch(`/mark-notification-read/`, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRFToken": getCookie("csrftoken"),
+                            },
+                            body: JSON.stringify({ id: notifId })
+                        })
+                        .then(res => res.json())
+                        .then(() => {
+                            notifications.splice(idx, 1);
+                            renderNotifications();
+                            countBadge.textContent = notifications.length;
+                            if (notifications.length === 0) countBadge.style.display = "none";
+                        });
+                    });
+                });
+            }
+        }
+
+        // Function to fetch notifications from server
+        function fetchNotifications() {
+            fetch("/get-notifications/")
+                .then(res => res.json())
+                .then(data => {
+                    notifications = data.notifications; 
+                    renderNotifications();
+                });
+        }
+
+        // Initial fetch
+        fetchNotifications();
+
+        // Refresh every 10 seconds
+        setInterval(fetchNotifications, 10000);
+    });
+
+    const sidebar = document.querySelector(".sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+    const closeSidebar = document.getElementById("closeSidebar");
+
+    // Open sidebar
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.add("active");
+    });
+
+    // Close sidebar
+    closeSidebar.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+    });
+
+
+    // User dropdown toggle
+    const userBox = document.getElementById("userBox");
+    if (userBox) {
+        userBox.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const dropdown = document.getElementById("userDropdown");
+            dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", function () {
+            const dropdown = document.getElementById("userDropdown");
+            if(dropdown) dropdown.style.display = "none";
+        });
+    }
+</script>
+
+{% endblock %}
